@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Employee Management System</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body>
+  <header class="main-header">
+    <div class="header-container">
+      <img src="images/logo.png" alt="Logo" class="header-icon">
+      <div class="header-text">
+        <h1>StaffBase</h1>
+        <p>Manage your employees efficiently and securely</p>
+      </div>
+    </div>
+  </header>
+  
+  
+  
+  
+  <!-- AUTH SECTION -->
+  <section id="authSection" class="card">
+    <h2>Welcome!</h2>
+    <p>Login or Register to continue</p>
+    
+    <!-- LOGIN -->
+    <div id="loginSection">
+      <h2 id="formTitle">Login</h2>
+      <label>Username</label>
+      <input id="loginUser" type="text" placeholder="Enter username">
+      <label>Password</label>
+      <div class="pass-wrapper">
+        <input id="loginPass" type="password" placeholder="Enter password">
+       <button type="button" id="toggleLoginPass" class="showHideBtn">
+          <i class="fa-solid fa-eye"></i>
+        </button>
+      </div>
+      <button id="loginBtn" style="margin-top:12px">Login</button>
+      <p>Don’t have an account? <a href="#" id="showRegister">Register</a></p>
+    </div>
+
+    <!-- REGISTER -->
+    <div id="registerSection" style="display:none;">
+      <h2>Register</h2>
+      <label>Username</label>
+      <input id="regUser" type="text" placeholder="Create username">
+      <label>Password</label>
+      <div class="pass-wrapper">
+        <input id="regPass" type="password" placeholder="Create password">
+        <button type="button" id="toggleRegPass" class="showHideBtn">
+          <i class="fa-solid fa-eye"></i>
+        </button>
+      </div>
+      <button id="registerBtn" style="margin-top:12px">Register</button>
+      <p>Already have an account? <a href="#" id="showLogin">Login</a></p>
+    </div>
+  </section>
+  
+  <!-- SIDEBAR -->
+<nav id="sidebar" class="sidebar">
+  <div class="sidebar-header">
+    <img src="images/logo.png" alt="Logo" class="sidebar-logo">
+    <h2>StaffBase</h2>
+  </div>
+  <ul class="sidebar-menu">
+    <li><button id="menuDashboard"><i class="fa-solid fa-chart-line"></i> Dashboard</button></li>
+    <li><button id="menuEmployees"><i class="fa-solid fa-users"></i> Employees</button></li>
+  </ul>
+  <div class="sidebar-footer">
+    <button id="logoutSidebar"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+  </div>
+</nav>
+
+<!-- MAIN CONTENT WRAPPER -->
+<div class="main-content">
+
+  <!-- DASHBOARD -->
+  <section id="dashboardSection" style="display:none;">
+    <div class="card">
+      <button id="menuToggle" class="menu-btn"><i class="fa-solid fa-bars"></i></button>
+      <h2>Dashboard</h2>
+    </div>
+
+    <div class="dash-grid">
+      <div class="dash-card">
+        <h3>Total Employees</h3>
+        <p id="dashTotalEmployees">0</p>
+      </div>
+      <div class="dash-card">
+        <h3>Total Salary</h3>
+        <p id="dashTotalSalary">₱0</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EMPLOYEE MANAGEMENT -->
+  <main id="mainApp" style="display:none;">
+    <div class="toolbar topbar">
+    </div>
+
+    <div class="grid">
+      <!-- Employee List -->
+      <div class="card employee-list">
+        <div class="toolbar">
+          <input id="search" class="searchbox" placeholder="Search...">
+          <select id="filterStatus">
+            <option value="">All statuses</option>
+            <option>Active</option>
+            <option>On Leave</option>
+            <option>Resigned</option>
+            <option>Terminated</option>
+          </select>
+        </div>
+
+        <div class="card small" style="margin-bottom:12px">
+          <strong>Quick stats:</strong> 
+          <span id="statCount">0</span> employees — 
+          <span id="statAvg">₱0</span> avg salary
+        </div>
+
+        <div class="card table-wrap" id="listCard">
+          <table id="employeeTable">
+            <thead>
+              <tr>
+                <th>Name</th><th>Position</th><th>Daily Rate</th><th>Monthly Salary</th><th>Status</th><th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="employeeTbody"></tbody>
+          </table>
+          <div id="empty" class="empty" style="display:none;">No employees yet.</div>
+        </div>
+      </div>
+
+      <!-- Add Employee -->
+      <aside class="card add-employee">
+        <h3 id="formTitle">Add Employee</h3>
+        <form id="employeeForm">
+          <div class="field"><label>Name</label><input id="name" required placeholder="Enter name"></div>
+          <div class="field"><label>Position</label><input id="position" required placeholder="Enter position"></div>
+          <div class="field"><label>Daily Rate (₱)</label><input id="dailyRate" type="number" min="0" required placeholder="Enter daily rate"></div>
+          <div class="field"><label>Monthly Salary (₱)</label><input id="salary" type="number" readonly placeholder="Employee's monthly salary"></div>
+          <div class="field"><label>Status</label>
+            <select id="status">
+              <option>Active</option>
+              <option>On Leave</option>
+              <option>Resigned</option>
+              <option>Terminated</option>
+            </select>
+          </div>
+          <div class="row" style="margin-top:10px;">
+            <button type="submit">Save</button>
+            <button type="button" id="resetBtn" class="secondary">Reset</button>
+          </div>
+          <input type="hidden" id="editingId">
+        </form>
+      </aside>
+    </div>
+  </main>
+
+</div>
+  </main>
+
+  <footer>StaffBase © 2025</footer>
+  <script src="script.js"></script>
+</body>
+</html>
