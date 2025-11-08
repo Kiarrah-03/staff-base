@@ -6,7 +6,7 @@
     --danger: #ef4444;
   }
 
-  /* Hide sidebar when not logged in */
+
 #sidebar {
   display: none;
 }
@@ -311,7 +311,7 @@ th {
 
 /* === MENU BUTTON === */
 .menu-btn {
-  display: none; /* hide by default */
+  display: none; 
 }
 
 /* === MOBILE VIEW === */
